@@ -162,6 +162,7 @@ typedef struct {
 
 #define NEAR_CM          40          // 이 거리 안이면 LED 깜빡임 (앱에서 바꿀 수 있음)
 #define VERY_NEAR_CM     15          // 이 거리 안이면 LED 계속 켜짐
+#define FAR_COUNT        5           // 이만큼 연속으로 안 보이면 경고 끔 (60ms x 5 = 0.3초)
 
 // 0: 패시브 부저 (2.7kHz 소리를 만들어 줌), 1: 액티브 부저 (켜기만 하면 소리가 남)
 #define BUZZER_ACTIVE    0

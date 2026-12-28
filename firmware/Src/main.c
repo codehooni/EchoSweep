@@ -189,8 +189,8 @@ int main(void)
     uint32_t scanning = 0;            // 1: 스캔 중
     uint32_t was_pressed = 0;
     uint32_t near_distance = 0;       // 가까운 물체까지의 거리. 0이면 없음
-    int32_t  near_pos = 0;            // 그 물체를 본 서보 위치
     uint32_t near_count = 0;          // 가까운 값이 연속으로 나온 횟수
+    uint32_t far_count = 0;           // 가까운 값이 연속으로 안 나온 횟수
     uint32_t led_count = 0;
 
     for(;;) {
@@ -250,23 +250,19 @@ int main(void)
             uint32_t distance = Get_Distance();
             printf("%lu,%lu\r\n", (unsigned long)angle, (unsigned long)distance);
 
-            // 가까운 물체 기억하기. 서보가 그 자리를 다시 지날 때 없으면 지운다
-            int32_t gap = abs(pos - near_pos);
-
+            // 가까운 값이 2번 연속이면 경고, FAR_COUNT번 연속으로 없으면 해제
             if(distance > 0 && distance <= near_cm) {
-                near_count++;         // 한 번만 튄 값은 무시
-                if(near_count >= 2 && (near_distance == 0 || distance <= near_distance || gap <= 1200)) { // 12도
-                    near_distance = distance;
-                    near_pos = pos;
-                }
+                far_count = 0;
+                if(++near_count >= 2) near_distance = distance; // 한 번만 튄 값은 무시
             } else {
                 near_count = 0;
-                if(gap <= speed * 3 + 1) near_distance = 0; // 측정 간격의 절반
+                if(++far_count >= FAR_COUNT) near_distance = 0;
             }
         }
 
         // LED, 부저: 멀면 꺼짐, 가까우면 0.2초마다 깜빡임, 아주 가까우면 계속 켜짐
         if(near_distance == 0) {
+            led_count = 9;            // 다음 경고는 바로 켜지게
             Set_Alarm(0);
         } else if(near_distance <= VERY_NEAR_CM) {
             Set_Alarm(1);
