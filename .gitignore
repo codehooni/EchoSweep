@@ -1,0 +1,6 @@
+# 빌드 결과
+build/
+
+# 버튼 스크립트가 만드는 파일
+.vscode/current/
+.vscode/projects.json

@@ -1,0 +1,67 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Flutter: Run",
+            "detail": "앱 실행",
+            "type": "process",
+            "command": "${input:flutterRun}",
+            "problemMatcher": [],
+            "presentation": {
+                "reveal": "never"
+            }
+        },
+        {
+            "label": "Flutter: Hot Reload",
+            "detail": "핫 리로드: 상태를 유지하고 화면만 갱신",
+            "type": "process",
+            "command": "${input:flutterReload}",
+            "problemMatcher": [],
+            "presentation": {
+                "reveal": "never"
+            }
+        },
+        {
+            "label": "Flutter: Hot Restart",
+            "detail": "핫 리스타트: 앱을 처음부터 다시 시작",
+            "type": "process",
+            "command": "${input:flutterRestart}",
+            "problemMatcher": [],
+            "presentation": {
+                "reveal": "never"
+            }
+        },
+        {
+            "label": "Flutter: Stop",
+            "detail": "앱 종료",
+            "type": "process",
+            "command": "${input:flutterStop}",
+            "problemMatcher": [],
+            "presentation": {
+                "reveal": "never"
+            }
+        }
+    ],
+    "inputs": [
+        {
+            "id": "flutterRun",
+            "type": "command",
+            "command": "workbench.action.debug.start"
+        },
+        {
+            "id": "flutterReload",
+            "type": "command",
+            "command": "flutter.hotReload"
+        },
+        {
+            "id": "flutterRestart",
+            "type": "command",
+            "command": "flutter.hotRestart"
+        },
+        {
+            "id": "flutterStop",
+            "type": "command",
+            "command": "workbench.action.debug.stop"
+        }
+    ]
+}

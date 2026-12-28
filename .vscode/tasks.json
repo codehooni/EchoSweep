@@ -1,0 +1,240 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "STM32: New",
+            "detail": "새 Empty 프로젝트 만들기",
+            "type": "process",
+            "command": "${input:newProject}",
+            "problemMatcher": [],
+            "presentation": {
+                "reveal": "never"
+            }
+        },
+        {
+            "label": "STM32: Project",
+            "detail": "빌드할 프로젝트 바꾸기",
+            "type": "process",
+            "command": "powershell.exe",
+            "args": [
+                "-NoProfile",
+                "-ExecutionPolicy",
+                "Bypass",
+                "-File",
+                "${workspaceFolder}/.vscode/stm32.ps1",
+                "-Action",
+                "select",
+                "-Workspace",
+                "${workspaceFolder}"
+            ],
+            "problemMatcher": [],
+            "presentation": {
+                "reveal": "always",
+                "focus": true,
+                "clear": true
+            }
+        },
+        {
+            "label": "STM32: Build",
+            "detail": "빌드",
+            "type": "process",
+            "command": "powershell.exe",
+            "args": [
+                "-NoProfile",
+                "-ExecutionPolicy",
+                "Bypass",
+                "-File",
+                "${workspaceFolder}/.vscode/stm32.ps1",
+                "-Action",
+                "build",
+                "-Workspace",
+                "${workspaceFolder}"
+            ],
+            "problemMatcher": {
+                "owner": "stm32",
+                "source": "gcc",
+                "fileLocation": [
+                    "autoDetect",
+                    "${workspaceFolder}"
+                ],
+                "pattern": {
+                    "regexp": "^(.*?):(\\d+):(\\d*):?\\s+(?:fatal\\s+)?(warning|error):\\s+(.*)$",
+                    "file": 1,
+                    "line": 2,
+                    "column": 3,
+                    "severity": 4,
+                    "message": 5
+                }
+            },
+            "presentation": {
+                "reveal": "always",
+                "focus": false,
+                "clear": true
+            },
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            }
+        },
+        {
+            "label": "STM32: Flash",
+            "detail": "빌드 후 ST-LINK로 굽기",
+            "type": "process",
+            "command": "powershell.exe",
+            "args": [
+                "-NoProfile",
+                "-ExecutionPolicy",
+                "Bypass",
+                "-File",
+                "${workspaceFolder}/.vscode/stm32.ps1",
+                "-Action",
+                "flash",
+                "-Workspace",
+                "${workspaceFolder}"
+            ],
+            "problemMatcher": {
+                "owner": "stm32",
+                "source": "gcc",
+                "fileLocation": [
+                    "autoDetect",
+                    "${workspaceFolder}"
+                ],
+                "pattern": {
+                    "regexp": "^(.*?):(\\d+):(\\d*):?\\s+(?:fatal\\s+)?(warning|error):\\s+(.*)$",
+                    "file": 1,
+                    "line": 2,
+                    "column": 3,
+                    "severity": 4,
+                    "message": 5
+                }
+            },
+            "presentation": {
+                "reveal": "always",
+                "focus": false,
+                "clear": true
+            }
+        },
+        {
+            "label": "STM32: Debug",
+            "detail": "빌드 후 ST-LINK 디버깅",
+            "type": "process",
+            "command": "${input:startDebug}",
+            "problemMatcher": [],
+            "presentation": {
+                "reveal": "never"
+            }
+        },
+        {
+            "label": "STM32: Serial",
+            "detail": "시리얼 모니터 열기",
+            "type": "process",
+            "command": "${input:serialMonitor}",
+            "problemMatcher": [],
+            "presentation": {
+                "reveal": "never"
+            }
+        },
+        {
+            "label": "STM32: Clean",
+            "detail": "빌드 결과 정리",
+            "type": "process",
+            "command": "powershell.exe",
+            "args": [
+                "-NoProfile",
+                "-ExecutionPolicy",
+                "Bypass",
+                "-File",
+                "${workspaceFolder}/.vscode/stm32.ps1",
+                "-Action",
+                "clean",
+                "-Workspace",
+                "${workspaceFolder}"
+            ],
+            "problemMatcher": [],
+            "presentation": {
+                "reveal": "always",
+                "focus": false,
+                "clear": true
+            }
+        },
+        {
+            "label": "Flutter: Run",
+            "detail": "앱 실행",
+            "type": "process",
+            "command": "${input:flutterRun}",
+            "problemMatcher": [],
+            "presentation": {
+                "reveal": "never"
+            }
+        },
+        {
+            "label": "Flutter: Hot Reload",
+            "detail": "핫 리로드: 상태를 유지하고 화면만 갱신",
+            "type": "process",
+            "command": "${input:flutterReload}",
+            "problemMatcher": [],
+            "presentation": {
+                "reveal": "never"
+            }
+        },
+        {
+            "label": "Flutter: Hot Restart",
+            "detail": "핫 리스타트: 앱을 처음부터 다시 시작",
+            "type": "process",
+            "command": "${input:flutterRestart}",
+            "problemMatcher": [],
+            "presentation": {
+                "reveal": "never"
+            }
+        },
+        {
+            "label": "Flutter: Stop",
+            "detail": "앱 종료",
+            "type": "process",
+            "command": "${input:flutterStop}",
+            "problemMatcher": [],
+            "presentation": {
+                "reveal": "never"
+            }
+        }
+    ],
+    "inputs": [
+        {
+            "id": "newProject",
+            "type": "command",
+            "command": "stm32cube-ide-project-manager.command.create-empty-project"
+        },
+        {
+            "id": "startDebug",
+            "type": "command",
+            "command": "workbench.action.quickOpen",
+            "args": "debug STM32"
+        },
+        {
+            "id": "serialMonitor",
+            "type": "command",
+            "command": "vscode-serial-monitor.monitor0.focus"
+        },
+        {
+            "id": "flutterRun",
+            "type": "command",
+            "command": "workbench.action.quickOpen",
+            "args": "debug Flutter"
+        },
+        {
+            "id": "flutterReload",
+            "type": "command",
+            "command": "flutter.hotReload"
+        },
+        {
+            "id": "flutterRestart",
+            "type": "command",
+            "command": "flutter.hotRestart"
+        },
+        {
+            "id": "flutterStop",
+            "type": "command",
+            "command": "workbench.action.debug.stop"
+        }
+    ]
+}

@@ -1,0 +1,30 @@
+{
+    "[dart]": {
+        "editor.defaultFormatter": "Dart-Code.dart-code",
+        "editor.formatOnSave": true
+    },
+    "dart.flutterHotReloadOnSave": "all",
+    "VsCodeTaskButtons.showCounter": false,
+    "VsCodeTaskButtons.tasks": [
+        {
+            "label": "$(play) Run",
+            "task": "Flutter: Run",
+            "tooltip": "앱 실행"
+        },
+        {
+            "label": "$(flame) Reload",
+            "task": "Flutter: Hot Reload",
+            "tooltip": "핫 리로드: 상태를 유지하고 화면만 갱신"
+        },
+        {
+            "label": "$(debug-restart) Restart",
+            "task": "Flutter: Hot Restart",
+            "tooltip": "핫 리스타트: 앱을 처음부터 다시 시작"
+        },
+        {
+            "label": "$(debug-stop) Stop",
+            "task": "Flutter: Stop",
+            "tooltip": "앱 종료"
+        }
+    ]
+}
